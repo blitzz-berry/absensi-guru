@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Material Input Styles */
+.material-input {
+    position: relative;
+    margin-top: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.material-input input {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid #d2d6dc; /* gray-300 */
+    padding: 10px 0;
+    background-color: transparent;
+    outline: none;
+    transition: border-color 0.2s;
+    color: #111827; /* gray-900 */
+}
+
+.material-input label {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    color: #6b7280; /* gray-500 */
+    pointer-events: none;
+    transition: all 0.2s ease-out;
+}
+
+.material-input input:focus {
+    border-bottom: 2px solid #3b82f6; /* blue-500 */
+}
+
+/* The :not(:placeholder-shown) is a trick to check if the input has content */
+.material-input input:focus + label,
+.material-input input:not(:placeholder-shown) + label {
+    top: -16px;
+    left: 0;
+    font-size: 12px;
+    color: #3b82f6; /* blue-500 */
+}
+
+/* Adjust for dark mode (though guest layout doesn't have dark mode by default) */
+.dark .material-input input {
+    color: #e5e7eb; /* gray-200 */
+    border-bottom-color: #4b5563; /* gray-600 */
+}
+
+.dark .material-input label {
+    color: #9ca3af; /* gray-400 */
+}
+
+.dark .material-input input:focus {
+    border-bottom-color: #60a5fa; /* blue-400 */
+}
+
+.dark .material-input input:focus + label,
+.dark .material-input input:not(:placeholder-shown) + label {
+    color: #60a5fa; /* blue-400 */
+}
